@@ -19,19 +19,20 @@ try this command
 consul agent -dev -ui -client=0.0.0.0
 ```
 
-> | -dev    | develop mode, data will loss after server down        |
+> | option  | detail                                                |
 > | ------- | ----------------------------------------------------- |
+> | -dev    | develop mode, data will loss after server down        |
 > | -ui     | ui active, good for quickstart                        |
 > | -client | client=0.0.0.0, any client address can access ui page |
 
 you can see something like this
 
 ```shell
-    2018/12/22 05:40:38 [INFO] agent: Stopping DNS server 127.0.0.1:8600 (tcp)
-    2018/12/22 05:40:38 [INFO] agent: Stopping DNS server 127.0.0.1:8600 (udp)
-    2018/12/22 05:40:38 [INFO] agent: Stopping HTTP server 127.0.0.1:8500 (tcp)
-    2018/12/22 04:00:00 [INFO] raft: Node at 127.0.0.1:8300 [Follower] entering Follower state (Leader: "")
-    2018/12/22 04:00:00 [INFO] agent: Started gRPC server on 127.0.0.1:8502 (tcp)
+2018/12/22 05:40:38 [INFO] agent: Stopping DNS server 127.0.0.1:8600 (tcp)
+2018/12/22 05:40:38 [INFO] agent: Stopping DNS server 127.0.0.1:8600 (udp)
+2018/12/22 05:40:38 [INFO] agent: Stopping HTTP server 127.0.0.1:8500 (tcp)
+2018/12/22 04:00:00 [INFO] raft: Node at 127.0.0.1:8300 [Follower] entering Follower state (Leader: "")
+2018/12/22 04:00:00 [INFO] agent: Started gRPC server on 127.0.0.1:8502 (tcp)
 ```
 
 try cli
@@ -55,7 +56,7 @@ two way to manage the kv store
 - HTTP API
 - CLI
 
-[KV data](#KV_data)
+[KV-data jump](#KV-Data)
 
 [KV Data](https://learn.hashicorp.com/consul/getting-started/kv)
 
@@ -79,7 +80,7 @@ short talk before you start
 
 ## reference
 
-### [KV_Data](https://learn.hashicorp.com/consul/getting-started/kv)
+### [KV-Data](https://learn.hashicorp.com/consul/getting-started/kv)
 
 ## trouble shooting
 
