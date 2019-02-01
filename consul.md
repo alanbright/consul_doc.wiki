@@ -807,7 +807,7 @@ key_prefix "crawler" {
 >
 > 用-c的選項改變位置吧，可以避免衝突的！ [ref](https://github.com/breser/git2consul#alternate-config-locations)
 >
-> 路徑也要稍微設計過，通通丟到git2consul內（不要讓清單太長，然後又改不同名稱，可以多repo共存, 參考本文設置 [#git2consu](#git2consul)
+> 路徑也要稍微設計過，通通丟到git2consul內（不要讓清單太長，然後又改不同名稱，可以多repo共存, 參考本文設置 [#git2consul](#git2consul)
 
 
 
