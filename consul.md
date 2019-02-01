@@ -55,7 +55,7 @@ two way to manage the kv store
 - HTTP API
 - CLI
 
-[KV data](#KV Data)
+[KV data](#reference)
 
 [KV Data](https://learn.hashicorp.com/consul/getting-started/kv)
 
