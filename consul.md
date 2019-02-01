@@ -445,7 +445,7 @@ the logger part can take away if you do not need debug or other reasons.
 
 | key         | value                                                        |
 | ----------- | ------------------------------------------------------------ |
-| name        | name of git2consul config, <br />this name is strongly recommended unique<br />use repeat name will cause bug, check [#source_root undefined or kv file not found](#source_root undefined or kv file not found) |
+| name        | name of git2consul config <br />this name is strongly recommended unique<br />use repeat name will cause bug, check [#file_not_found](#file_not_found) |
 | url         | git repo url                                                 |
 | source_root | git2consul watching root path in repo                        |
 | branches    | git branch that git2consul keep watching                     |
@@ -563,7 +563,7 @@ the content could be like this.
 consul agent -dev -config-dir=./consul.d -client=0.0.0.0
 ```
 
-- browse <https://10.62.58.30:8500/ error>
+- browse https://10.62.58.30:8500/ error
 
 ```shell
 This site can’t provide a secure connection
@@ -749,7 +749,7 @@ consul members -token=7505efcb-ad02-49e3-9f8c-6d91fd5b7006
 
 > 目前就是靠設計避開這個問題，如一律存字串(不使用json array value)並且搭配?recurse, ?key等方式，可以一次取得多個內容來應對。
 
-#### file not found
+#### file_not_found
 
 - source_root undefined or kv file not found
 
@@ -807,11 +807,10 @@ key_prefix "crawler" {
 >
 > 用-c的選項改變位置吧，可以避免衝突的！ [ref](https://github.com/breser/git2consul#alternate-config-locations)
 >
-> 路徑也要稍微設計過，通通丟到git2consul內（不要讓清單太長，然後又改不同名稱，可以多repo共存, 參考本文設置 [#git2consul](#git2consul)
+> 路徑也要稍微設計過，通通丟到git2consul內（不要讓清單太長，然後又改不同名稱，可以多repo共存, 參考本文設置 [#git2consu](#git2consul)
 
 
 
 如果上面的方式都還不能排除你的問題的話
 
 ｜乖乖把git2consul的log給開起來，然後改code，trace問題吧。check [#sample_config](#sample_config)
-
