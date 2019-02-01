@@ -38,7 +38,7 @@ projectName/repoName/{master/dev}/{x86,aws,...}/{master,slave,db,...}
 | put it to proper place | mv consul /bin/                                              |
 | check installation     | consul                                                       |
 
-if you prefer use docker container, check [here](#Dockerfile)
+if you prefer use docker container, check [#Dockerfile](#Dockerfile)
 
 ## QuickStart
 
@@ -197,13 +197,13 @@ consul.json
 | client_addr                 | accepted client address [ref](https://www.consul.io/docs/agent/options.html#client_addr) |
 | ports                       | set proper service name as key, set proper port number as value<br />if you want to stop this service, set port number as -1 [ref](https://www.consul.io/docs/agent/options.html#ports) |
 | enable_agent_tls_for_checks | false:client certificate disable  [ref](https://www.consul.io/docs/agent/options.html#enable_agent_tls_for_checks) |
-| verify_incoming             | false:client certificate disable                             |
-| verify_outgoing             | true: encrypt the transaction                                |
-| ca_file                     | advance setting, you can skip for now<br />setting https is recommended, check [https_setting](https_setting) |
-| cert_file                   | advance setting, you can skip for now<br />setting https is recommended, check [https_setting](https_setting) |
-| key_file                    | advance setting, you can skip for now<br />setting https is recommended, check [https_setting](https_setting) |
+| verify_incoming             | false:client certificate disable [ref](https://www.consul.io/docs/agent/options.html#verify_incoming) |
+| verify_outgoing             | true: encrypt the transaction [ref](https://www.consul.io/docs/agent/options.html#verify_outgoing) |
+| ca_file (optional)          | advance setting [ref](https://www.consul.io/docs/agent/encryption.html)<br />setting https is recommended, check [#https_setting](#https_setting) |
+| cert_file(optional)         | advance setting [ref](https://www.consul.io/docs/agent/encryption.html)<br />setting https is recommended, check [#https_setting](#https_setting) |
+| key_file (optional)         | advance setting [ref](https://www.consul.io/docs/agent/encryption.html)<br />setting https is recommended, check [#https_setting](#https_setting) |
 | primary_datacenter          | a cluster name , ACL setting need this. [ref](https://www.consul.io/docs/agent/options.html#primary_datacenter) |
-| acl                         | advance permisson setting<br />you could skip it for now<br />Setting ACL is recommended, check [ACL setting][#ACL] |
+| acl (optional)              | advance permisson setting [ref](https://www.consul.io/docs/agent/acl-system.html)<br />Setting ACL is recommended, check [#ACL][#ACL] |
 
 ### Start the Consul Server
 
@@ -235,7 +235,7 @@ the ?recurse result is more complicated, and the value result is not plaintext.
 
 you have to parse it and decode by base64 to get the value.
 
-- if you use [ACL](#ACL), access need token
+- if you use [#ACL](#ACL), access need token
 
 ```shell
 curl -k --header "X-Consul-Token:39e175c2-f84b-a9fc-94a2-83c5f3435a1e" https://10.62.58.30:8500/v1/kv/test?raw
@@ -247,13 +247,13 @@ curl -k --header "X-Consul-Token:39e175c2-f84b-a9fc-94a2-83c5f3435a1e" https://1
 
 in our case, we mostly use the http_API, so I do not familiar with cli.
 
-if your situation need use cli , please check online document [here](https://www.consul.io/docs/commands/index.html)
+if your situation need use cli , please check online document [https://www.consul.io/docs/commands/index.html](https://www.consul.io/docs/commands/index.html)
 
 ## Advance
 
 ### https_setting
 
-> consul的https setting相對嚴謹，它的ca, key都必須按照一定規則和流程來製作，才不會讓consul會持續彈出報錯的[煩人log](unknown_authority)，而且如果是self-signed certificate也必須設定strictSSL為false，否則又會出不同的[log](DEPTH_ZERO_SELF_SIGNED_CERT)
+> consul的https setting相對嚴謹，它的ca, key都必須按照一定規則和流程來製作，才不會讓consul會持續彈出報錯的log[#unknown_authority](#unknown_authority)，而且如果是self-signed certificate也必須設定strictSSL為false，否則又會出不同的log[#DEPTH_ZERO_SELF_SIGNED_CERT](#DEPTH_ZERO_SELF_SIGNED_CERT)
 
 If you want to self-signed ssl certificate , try this shell script. 
 
@@ -273,7 +273,7 @@ openssl pkcs12 -export -in user.crt -inkey user.key -out user.p12 -password pass
 
 使用上面的腳本搭配此文件提供的設定可以順利完成https設置，但並未使用client certificate
 
-假設你需要client certifcate，建議你要注意搭配的node module以及curl如何搭配，因為後續應用我有發現node module [cosul-kv](https://github.com/mdb/node-consul-kv) 設置 client certificate有些[地雷](set_client_cerificate_error)要排除才能使用。
+假設你需要client certifcate，建議你要注意搭配的node module以及curl如何搭配，因為後續應用我有發現node module [node-consul-kv](https://github.com/mdb/node-consul-kv) 設置 client certificate有些地雷[#set_client_cerificate_error](#set_client_cerificate_error)要排除才能使用。
 
 ### cluster
 
@@ -376,7 +376,7 @@ service_prefix "" {
 }
 ```
 
-> 如果使用比這個小權限的agent token，就容易出[問題](Agent_blocked_by_ACLs)。
+> 如果使用比這個小權限的agent token，就容易出問題 [#Agent_blocked_by_ACLs](#Agent_blocked_by_ACLs)。
 
 ## git2consul
 
@@ -445,7 +445,7 @@ the logger part can take away if you do not need debug or other reasons.
 
 | key         | value                                                        |
 | ----------- | ------------------------------------------------------------ |
-| name        | name of git2consul config, <br />this name is strongly recommended unique<br />use repeat name will cause bug, check [here](source_root undefined or kv file not found) |
+| name        | name of git2consul config, <br />this name is strongly recommended unique<br />use repeat name will cause bug, check [#source_root undefined or kv file not found](#source_root undefined or kv file not found) |
 | url         | git repo url                                                 |
 | source_root | git2consul watching root path in repo                        |
 | branches    | git branch that git2consul keep watching                     |
@@ -458,7 +458,7 @@ the logger part can take away if you do not need debug or other reasons.
 
 set the token of ACL with this policy
 
-```json
+```
 key_prefix "sharp" {
   policy = "write"
 }
@@ -466,7 +466,7 @@ key_prefix "sharp" {
 
 and the token is
 
-```javascript
+```
 c1b02f68-4d8c-cec7-c49e-e75dcd83963b
 ```
 
@@ -486,7 +486,7 @@ TOKEN=c1b02f68-4d8c-cec7-c49e-e75dcd83963b git2consul --config-file sharp_health
 | --config-file | specify your config file path                                |
 | -c            | setting the default git2consul config path, merge it into sharp prefix<br />this is good for management. |
 
-if you need further setting, please check [here](https://github.com/breser/git2consul)
+if you need further setting, please check [git2consul](https://github.com/breser/git2consul)
 
 ### sample git repo
 
@@ -540,27 +540,16 @@ the content could be like this.
 ## reference
 
 - For Beginner
-
   - <https://blog.coding.net/blog/intro-consul>
   - <https://www.jianshu.com/p/10442cba7687>
-
 - For Command CLI
-
   - <https://www.cnblogs.com/duanxz/p/9660766.html>
   - <https://sanyuesha.com/2018/05/17/consul-kv/>
   - <https://eacdy.gitbooks.io/spring-cloud-book/content/2%20Spring%20Cloud/2.1.3%20Consul.html>
-
 - For Advance
-
   - <https://blog.csdn.net/qq_15037231/article/details/79804269>
   - <https://tonybai.com/2015/07/06/implement-distributed-services-registery-and-discovery-by-consul/>
   - <http://www.open-open.com/lib/view/open1464481918133.html>
-
-  
-
-- #### 
-
-  
 
 ## trouble shooting
 
@@ -818,13 +807,11 @@ key_prefix "crawler" {
 >
 > 用-c的選項改變位置吧，可以避免衝突的！ [ref](https://github.com/breser/git2consul#alternate-config-locations)
 >
-> 路徑也要稍微設計過，通通丟到git2consul內（不要讓清單太長，然後又改不同名稱，可以多repo共存, 參考[本文設置](git2consul)
+> 路徑也要稍微設計過，通通丟到git2consul內（不要讓清單太長，然後又改不同名稱，可以多repo共存, 參考本文設置 [#git2consu](#git2consul)
 
 
 
 如果上面的方式都還不能排除你的問題的話
 
-｜乖乖把git2consul的log給開起來，然後改code，trace問題吧。check [here](sample_config)
-
-
+｜乖乖把git2consul的log給開起來，然後改code，trace問題吧。check [#sample_config](#sample_config)
 
