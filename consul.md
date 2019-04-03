@@ -428,6 +428,7 @@ sharp_healthcheck/sharp_healthcheck.json
     {
     "name" : "sharp_healthcheck",
     "url" : "git@192.168.23.68:alan/sharp_healthcheck.git",
+    "support_tags" : true,
     "source_root": "consul/",
     "branches" : ["master","dev"],
     "expand_keys" : true,
@@ -447,6 +448,7 @@ the logger part can take away if you do not need debug or other reasons.
 | ----------- | ------------------------------------------------------------ |
 | name        | name of git2consul config <br />this name is strongly recommended unique<br />use repeat name will cause bug, check [#file_not_found](#file_not_found) |
 | url         | git repo url                                                 |
+| support_tags| git annotated tags will be treated as branches               |
 | source_root | git2consul watching root path in repo                        |
 | branches    | git branch that git2consul keep watching                     |
 | expand_keys | json key expands as hierarchical level key                   |
