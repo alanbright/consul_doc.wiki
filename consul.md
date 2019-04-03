@@ -235,6 +235,23 @@ the ?recurse result is more complicated, and the value result is not plaintext.
 
 you have to parse it and decode by base64 to get the value.
 
+善用separator，拿keys的時候就可以稍微把階層給切開了。
+https://github.com/hashicorp/consul/issues/5062
+
+```shell
+curl -s http://10.62.58.30:8500/v1/kv/k8s_deploy/semibigdata_cicd/?keys&separator=/
+```
+```shell
+["k8s_deploy/semibigdata_cicd/dev.ref",
+ "k8s_deploy/semibigdata_cicd/dev/",
+ "k8s_deploy/semibigdata_cicd/dev0.0.1_20190402-172512_2112eede-cd8c-4352-928b-fcce3e092aa4.ref",
+ "k8s_deploy/semibigdata_cicd/dev0.0.1_20190402-172512_2112eede-cd8c-4352-928b-fcce3e092aa4/",
+ "k8s_deploy/semibigdata_cicd/master.ref",
+ "k8s_deploy/semibigdata_cicd/master/",
+ "k8s_deploy/semibigdata_cicd/staging.ref",
+ "k8s_deploy/semibigdata_cicd/staging/"]
+```
+
 - if you use [#ACL](#ACL), access need token
 
 ```shell
