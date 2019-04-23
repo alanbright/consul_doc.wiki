@@ -187,7 +187,7 @@ consul.json
 
 | key                         | value                                                        |
 | --------------------------- | ------------------------------------------------------------ |
-| data_dir                    | the date persistence path [ref](https://www.consul.io/docs/agent/options.html#data_dir) |
+| data_dir                    | the data persistence path [ref](https://www.consul.io/docs/agent/options.html#data_dir) |
 | server                      | true for server, false for client [ref](https://www.consul.io/docs/agent/options.html#_server) |
 | ui                          | ui interface is friendly [ref](https://www.consul.io/docs/agent/options.html#ui) |
 | bootstrap_expect            | when you are run only one server, these setting can skip some warn message [ref](https://www.consul.io/docs/agent/options.html#bootstrap_expect) |
