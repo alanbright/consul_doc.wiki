@@ -145,6 +145,13 @@ RUN npm install -g git2consul
 RUN apt-get install -y vim dnsutils iputils-ping net-tools
 ```
 
+you can build the docker and run it like below:
+```bash
+docker build -t consul_server .
+docker run -it --name consul_server -p 8300:8300 -p 8301:8301 -p 8302:8302 -p 8500:8500 -p 8501:8501 -p 8600:8600 -p 8301:8301/udp -p 8302:8302/udp -p 8600:8600/udp consul_server bash
+```
+
+
 ### sample config
 
 simple version: consul.json
