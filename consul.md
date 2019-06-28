@@ -98,7 +98,7 @@ solutions
 - git2consul(personal recommened!)
 
   > 利用git2consul套件的搭配，將config都用git紀錄管理
-  > 實際consul本身仍建議指定設定data紀錄的位置，這樣在server重開的過程可以直接取得上次最新的資料，而不須有config為空的空白時期（git2consul一分鐘sync一次，剛開始機可能會遭遇空白時期）
+  > 實際consul本身仍建議指定設定data紀錄的位置，這樣在server重開的過程可以直接取得上次最新的資料，而不須有config為空的空白時期（git2consul一分鐘sync一次，剛開機時會遭遇空白時期）
 
 you can apply all these solutions making consul robust.
 
