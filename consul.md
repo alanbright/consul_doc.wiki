@@ -676,6 +676,11 @@ this error still not eliminate for now. if you get it right, I will be happy to 
 
 ### cluster_issue
 
+- 一直出警告訊息：consul: error getting server health
+
+有可能你的advertise ip沒有設定正確
+https://github.com/hashicorp/consul/issues/4474
+
 - server異常中斷，一直出討厭的警告訊息？
 
   > 正常解法就是，你先正常連上，然後關掉，或者下consul leave，就能漂亮解決問題。
