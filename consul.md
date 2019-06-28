@@ -203,7 +203,7 @@ consul.json
 | cert_file(optional)         | advance setting [ref](https://www.consul.io/docs/agent/encryption.html)<br />setting https is recommended, check [#https_setting](#https_setting) |
 | key_file (optional)         | advance setting [ref](https://www.consul.io/docs/agent/encryption.html)<br />setting https is recommended, check [#https_setting](#https_setting) |
 | primary_datacenter          | a cluster name , ACL setting need this. [ref](https://www.consul.io/docs/agent/options.html#primary_datacenter) |
-| acl (optional)              | advance permisson setting [ref](https://www.consul.io/docs/agent/acl-system.html)<br />Setting ACL is recommended, check [#ACL][#ACL] |
+| acl (optional)              | advance permisson setting [ref](https://www.consul.io/docs/agent/acl-system.html)<br />Setting ACL is recommended, check [#ACL](#ACL) |
 
 ### Start the Consul Server
 
