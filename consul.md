@@ -381,6 +381,7 @@ consul members -token=7505efcb-ad02-49e3-9f8c-6d91fd5b7006
 ### ACL
 
 acl啟動可以透過設定，建議必須設置master與default，而僅需要自己選擇任意的uuid填入即可
+> linux platform could use 'uuidgen'
 
 接著則使用ui界面產生新的token和寫入對應的policy，使用上較無負擔。
 
