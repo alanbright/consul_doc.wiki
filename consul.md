@@ -147,7 +147,29 @@ RUN apt-get install -y vim dnsutils iputils-ping net-tools
 
 ### sample config
 
-consul.json
+simple version: consul.json
+
+```json
+{
+  "data_dir": "/data/consul",
+  "server": true,
+  "ui": true,
+  "bootstrap_expect": 1,
+  "encrypt": "xh5DQ4nU7APYMXMYVIPbEQ==",
+  "node_name": "master",
+  "advertise_addr": "10.62.32.48",
+  "client_addr": "0.0.0.0",
+  "ports": {
+    "http":8500
+  },
+  "enable_agent_tls_for_checks":false,
+  "verify_incoming": false,
+  "verify_outgoing": false,
+  "primary_datacenter": "dc1"
+}
+```
+
+suggest version: consul.json
 
 ```json
 {
