@@ -235,8 +235,12 @@ the ?recurse result is more complicated, and the value result is not plaintext.
 
 you have to parse it and decode by base64 to get the value.
 
-善用separator，拿keys的時候就可以稍微把階層給切開了。
+善用separator，搭配keys就能取得自己想要的資訊
 https://github.com/hashicorp/consul/issues/5062
+
+舉例來說，keys原本會去取某階層下所有的key，但你需要的是此階層下相對上層的資料，就可以透過separator來切開
+
+那麼原本數量眾多的結果就可以瞬間縮減成你要的關鍵資訊了。例如你可能只是想要拿tag，而不是這個tag下的所有key就派的上用場。
 
 ```shell
 curl -s http://10.62.58.30:8500/v1/kv/k8s_deploy/semibigdata_cicd/?keys&separator=/
